@@ -1,0 +1,34 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <title><%= content_for?(:title) ? "#{yield(:title)} | Fruitopia Co." : "Fruitopia Co. | Exotic & Seasonal Fruit in Winnipeg" %></title>
+    <meta name="viewport" content="width=device-width,initial-scale=1">
+    <%= csrf_meta_tags %>
+    <%= csp_meta_tag %>
+    <link href="https://cdn.jsdelivr.net/npm/bootswatch@5.3.3/dist/flatly/bootstrap.min.css" rel="stylesheet">
+    <%= stylesheet_link_tag "application" %>
+    <%= javascript_importmap_tags %>
+  </head>
+
+  <body data-turbo="false">
+    <%= render "shared/navbar" %>
+
+    <main class="container py-4">
+      <%= yield :breadcrumbs %>
+      <%= render "shared/flash" %>
+      <%= yield %>
+    </main>
+
+    <footer class="bg-dark text-light py-4 mt-4">
+      <div class="container d-flex flex-column flex-md-row justify-content-between gap-2">
+        <span>&copy; <%= Time.current.year %> Fruitopia Co., Winnipeg, Manitoba</span>
+        <span>
+          <%= link_to "About", page_path("about-us") %> &middot;
+          <%= link_to "Contact", page_path("contact") %>
+        </span>
+      </div>
+    </footer>
+
+      <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+  </body>
+</html>

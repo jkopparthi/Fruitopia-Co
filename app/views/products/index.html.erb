@@ -1,0 +1,29 @@
+<% content_for :title, "Shop" %>
+<% filter_link = lambda do |label, value|
+     query = request.query_parameters.except("page", "filter")
+     query = query.merge("filter" => value) if value
+     link_to label, products_path(query), class: "btn btn-sm #{@filter == value ? 'btn-success' : 'btn-outline-success'}"
+   end %>
+
+<% if @keyword.blank? && @filter.nil? && @selected_category.nil? && params[:page].blank? %>
+  <section class="bg-light border rounded p-4 mb-4">
+    <h1 class="display-6">Fresh exotic &amp; seasonal fruit, delivered in Winnipeg</h1>
+    <p class="lead mb-3">Dragon fruit, lychee, mangosteen, local berries, mystery boxes and gift boxes.</p>
+    <% nav_categories.each do |category| %>
+      <%= link_to category.name, category_path(category), class: "btn btn-light btn-sm me-1 mb-1" %>
+    <% end %>
+  </section>
+<% end %>
+
+<div class="d-flex flex-wrap align-items-center gap-2 mb-3">
+  <h2 class="h4 me-auto mb-0">
+    <% if @keyword.present? %>Results for &ldquo;<%= @keyword %>&rdquo;<% else %>All fruit<% end %>
+    <% if @selected_category %> in <%= @selected_category.name %><% end %>
+  </h2>
+  <%= filter_link.call("All", nil) %>
+  <%= filter_link.call("On sale", "sale") %>
+  <%= filter_link.call("New (3 days)", "new") %>
+  <%= filter_link.call("Recently updated", "updated") %>
+</div>
+
+<%= render "products/grid", products: @products %>

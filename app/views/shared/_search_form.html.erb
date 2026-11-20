@@ -1,0 +1,9 @@
+<%# Keyword search with an optional category drop-down. Leaving the category on "All categories" searches everything. %>
+<%= form_with url: products_path, method: :get, class: "d-flex gap-2 search-form", role: "search" do %>
+  <%= select_tag :category_id,
+                 options_from_collection_for_select(nav_categories, :id, :name, params[:category_id]),
+                 include_blank: "All categories", class: "form-select form-select-sm", "aria-label": "Category" %>
+  <%= text_field_tag :keyword, params[:keyword], placeholder: "Search fruit...", class: "form-control form-control-sm",
+                     "aria-label": "Search keyword" %>
+  <%= submit_tag "Search", name: nil, class: "btn btn-warning btn-sm" %>
+<% end %>
