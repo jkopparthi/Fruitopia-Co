@@ -1,0 +1,26 @@
+<% content_for :title, "Checkout" %>
+<% set_breadcrumbs([["Home", root_path], ["Cart", cart_path], ["Checkout", nil]]) %>
+
+<h1 class="h3 mb-3">Checkout</h1>
+
+<div class="row g-4">
+  <div class="col-lg-6">
+    <h2 class="h5">Delivery address</h2>
+    <p class="text-muted">Your province decides which taxes apply. Change it and press &ldquo;Update taxes&rdquo; to see the new invoice.</p>
+    <%= form_with model: @order, url: checkout_path, method: :post do |f| %>
+      <%= render "shared/form_errors", record: @order %>
+      <%= render "shared/address_fields", f: f, street: :shipping_street, city: :shipping_city, postal: :shipping_postal_code %>
+      <%# "Place order" is first so it is the default when the customer presses Enter. %>
+      <div class="d-flex gap-2">
+        <%= f.submit "Place order", class: "btn btn-success" %>
+        <%= f.submit "Update taxes", name: "preview", class: "btn btn-outline-success" %>
+      </div>
+    <% end %>
+  </div>
+
+  <div class="col-lg-6">
+    <h2 class="h5">Invoice</h2>
+    <%= render "orders/invoice", order: @order %>
+    <p class="text-muted small">Online card payment is added in a later step. Your order is saved as &ldquo;new&rdquo; until payment is confirmed.</p>
+  </div>
+</div>

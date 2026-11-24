@@ -1,0 +1,21 @@
+<% content_for :title, "Order ##{@order.id}" %>
+<% set_breadcrumbs([["Home", root_path], ["My orders", orders_path], ["Order ##{@order.id}", nil]]) %>
+
+<h1 class="h3">Order #<%= @order.id %> <span class="badge text-bg-secondary fs-6"><%= @order.status.capitalize %></span></h1>
+<p class="text-muted">Placed <%= @order.created_at.to_fs(:long) %></p>
+
+<div class="row g-4">
+  <div class="col-lg-4">
+    <h2 class="h5">Delivery address</h2>
+    <address>
+      <%= @order.customer.full_name %><br>
+      <%= @order.shipping_street %><br>
+      <%= @order.shipping_city %>, <%= @order.province.abbreviation %> <%= @order.shipping_postal_code %>
+    </address>
+  </div>
+  <div class="col-lg-8">
+    <h2 class="h5">Invoice</h2>
+    <%= render "orders/invoice", order: @order %>
+  </div>
+</div>
+<%= link_to "Back to my orders", orders_path, class: "btn btn-outline-secondary" %>
