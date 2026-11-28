@@ -64,3 +64,7 @@ gem "devise", "~> 4.9"
 gem "kaminari", "~> 1.2"
 gem "sassc-rails", "~> 2.1"
 gem "image_processing", "~> 1.2"
+
+gem "rubocop-rails-omakase", "~> 1.1", group: :development, require: false
+
+gem "json", "< 3"
