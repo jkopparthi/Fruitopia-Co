@@ -5,3 +5,6 @@
 /config/master.key
 /.env*
 /.bundle
+node_modules
+cypress/screenshots
+cypress/videos
