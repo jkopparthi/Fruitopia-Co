@@ -57,7 +57,7 @@ class CheckoutsController < ApplicationController
       current_customer.update!(street_address: order.shipping_street, city: order.shipping_city,
                                postal_code: order.shipping_postal_code, province: order.province)
       order.order_items.each do |item|
-        Product.where(id: item.product_id).update_all(["stock_quantity = stock_quantity - ?", item.quantity])
+        Product.where(id: item.product_id).update_all([ "stock_quantity = stock_quantity - ?", item.quantity ])
       end
     end
     save_cart({})

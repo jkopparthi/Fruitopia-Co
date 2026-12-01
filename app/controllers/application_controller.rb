@@ -21,7 +21,7 @@ class ApplicationController < ActionController::Base
   # Returns [[product, quantity], ...] for products that are still for sale.
   def cart_lines
     products = Product.active.where(id: cart.keys).includes(image_attachment: :blob).index_by { |p| p.id.to_s }
-    cart.filter_map { |id, quantity| [products[id], quantity] if products[id] }
+    cart.filter_map { |id, quantity| [ products[id], quantity ] if products[id] }
   end
 
   def cart_subtotal
