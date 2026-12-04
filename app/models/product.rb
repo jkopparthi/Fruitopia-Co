@@ -8,8 +8,8 @@ class Product < ApplicationRecord
   has_many :order_items, dependent: :restrict_with_error
 
   has_one_attached :image do |attachable|
-    attachable.variant :thumb, resize_to_fill: [400, 400]
-    attachable.variant :large, resize_to_limit: [900, 900]
+    attachable.variant :thumb, resize_to_fill: [ 400, 400 ]
+    attachable.variant :large, resize_to_limit: [ 900, 900 ]
   end
 
   validates :name, presence: true, length: { in: 2..120 }
@@ -19,7 +19,7 @@ class Product < ApplicationRecord
   validates :sale_price, presence: true, if: :on_sale?
   validates :unit, presence: true, inclusion: { in: UNITS }
   validates :stock_quantity, presence: true, numericality: { only_integer: true, greater_than_or_equal_to: 0 }
-  validates :on_sale, :active, inclusion: { in: [true, false] }
+  validates :on_sale, :active, inclusion: { in: [ true, false ] }
   validate :sale_price_is_lower_than_price
   validate :availability_dates_in_order
   validate :image_is_an_image

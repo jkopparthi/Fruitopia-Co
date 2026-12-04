@@ -1,0 +1,23 @@
+inherit_gem:
+  rubocop-rails-omakase: rubocop.yml
+
+AllCops:
+  NewCops: disable
+  SuggestExtensions: false
+  Exclude:
+    - "bin/**/*"
+    - "db/schema.rb"
+    - "db/migrate/*active_storage*"
+    - "db/migrate/*admin_users*"
+    - "db/migrate/*active_admin*"
+    - "config/boot.rb"
+    - "config/environment.rb"
+    - "config/environments/*"
+    - "config/importmap.rb"
+    - "config/puma.rb"
+    - "config/initializers/devise.rb"
+    - "config/initializers/active_admin.rb"
+    - "app/admin/dashboard.rb"
+    - "app/admin/admin_users.rb"
+    - "node_modules/**/*"
+    - "vendor/**/*"

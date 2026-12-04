@@ -2,7 +2,7 @@ class CartItemsController < ApplicationController
   # POST /cart_items  (product_id, quantity)
   def create
     product = Product.active.find(params[:product_id])
-    wanted = [params.fetch(:quantity, 1).to_i, 1].max
+    wanted = [ params.fetch(:quantity, 1).to_i, 1 ].max
 
     if product.stock_quantity < 1
       redirect_back fallback_location: product_path(product), alert: "Sorry, #{product.name} is out of stock."
@@ -11,7 +11,7 @@ class CartItemsController < ApplicationController
 
     items = cart.dup
     key = product.id.to_s
-    items[key] = [items.fetch(key, 0) + wanted, product.stock_quantity].min
+    items[key] = [ items.fetch(key, 0) + wanted, product.stock_quantity ].min
     save_cart(items)
     redirect_back fallback_location: cart_path, flash: { success: "#{product.name} was added to your cart." }
   end
