@@ -1,0 +1,31 @@
+<%# Local: order (saved or unsaved). Shows items, taxes copied onto the order, and the grand total. %>
+<div class="table-responsive">
+  <table class="table table-sm align-middle invoice">
+    <thead>
+      <tr><th>Product</th><th class="text-end">Unit price</th><th class="text-end">Qty</th><th class="text-end">Total</th></tr>
+    </thead>
+    <tbody>
+      <% order.order_items.each do |item| %>
+        <tr>
+          <td><%= item.product.name %></td>
+          <td class="text-end"><%= number_to_currency(item.unit_price) %></td>
+          <td class="text-end"><%= item.quantity %></td>
+          <td class="text-end"><%= number_to_currency(item.line_total) %></td>
+        </tr>
+      <% end %>
+    </tbody>
+    <tfoot>
+      <tr><td colspan="3" class="text-end">Subtotal</td><td class="text-end"><%= number_to_currency(order.subtotal) %></td></tr>
+      <% if order.gst_rate.positive? %>
+        <tr><td colspan="3" class="text-end">GST (<%= percent(order.gst_rate) %>)</td><td class="text-end"><%= number_to_currency(order.gst_amount) %></td></tr>
+      <% end %>
+      <% if order.pst_rate.positive? %>
+        <tr><td colspan="3" class="text-end">PST (<%= percent(order.pst_rate) %>)</td><td class="text-end"><%= number_to_currency(order.pst_amount) %></td></tr>
+      <% end %>
+      <% if order.hst_rate.positive? %>
+        <tr><td colspan="3" class="text-end">HST (<%= percent(order.hst_rate) %>)</td><td class="text-end"><%= number_to_currency(order.hst_amount) %></td></tr>
+      <% end %>
+      <tr class="fw-bold"><td colspan="3" class="text-end">Grand total</td><td class="text-end"><%= number_to_currency(order.total) %></td></tr>
+    </tfoot>
+  </table>
+</div>

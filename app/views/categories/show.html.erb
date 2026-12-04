@@ -1,0 +1,7 @@
+<% content_for :title, @category.name %>
+<% set_breadcrumbs([["Home", root_path], ["Categories", products_path], [@category.name, nil]]) %>
+
+<h1 class="h3"><%= @category.name %></h1>
+<p class="text-muted"><%= @category.description %></p>
+
+<%= render "products/grid", products: @products %>

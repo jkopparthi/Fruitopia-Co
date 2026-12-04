@@ -1,0 +1,8 @@
+<% if products.any? %>
+  <div class="row row-cols-2 row-cols-md-3 row-cols-lg-4 g-3">
+    <%= render partial: "products/product_card", collection: products, as: :product %>
+  </div>
+  <%= paginate products %>
+<% else %>
+  <div class="alert alert-info">No products matched. Try a different search or filter.</div>
+<% end %>

@@ -1,0 +1,96 @@
+// Lime-green accents on top of the Bootswatch Flatly theme.
+// Change these two colours to retheme the whole store.
+$lime: #9acd32;        // bright accent (badges, hover, pagination)
+$lime-dark: #5b8a15;   // headers, buttons and links (dark enough for white text)
+$gap: 0.5rem;
+
+%pill {
+  display: inline-block;
+  padding: $gap ($gap * 2);
+  border: 1px solid $lime-dark;
+  border-radius: 0.375rem;
+}
+
+@mixin button-colours($colour) {
+  --bs-btn-bg: #{$colour};
+  --bs-btn-border-color: #{$colour};
+  --bs-btn-hover-bg: #{darken($colour, 8%)};
+  --bs-btn-hover-border-color: #{darken($colour, 8%)};
+  --bs-btn-active-bg: #{darken($colour, 12%)};
+  --bs-btn-active-border-color: #{darken($colour, 12%)};
+  --bs-btn-disabled-bg: #{$colour};
+  --bs-btn-disabled-border-color: #{$colour};
+}
+
+// Header
+.navbar.bg-primary {
+  background-color: $lime-dark !important;
+}
+
+h1, h2, h3, h4 {
+  color: $lime-dark;
+}
+
+a {
+  color: $lime-dark;
+
+  &:hover {
+    color: darken($lime-dark, 10%);
+  }
+}
+
+// Buttons and badges
+.btn-primary,
+.btn-success {
+  @include button-colours($lime-dark);
+}
+
+.btn-outline-success {
+  --bs-btn-color: #{$lime-dark};
+  --bs-btn-border-color: #{$lime-dark};
+  --bs-btn-hover-bg: #{$lime-dark};
+  --bs-btn-hover-border-color: #{$lime-dark};
+  --bs-btn-active-bg: #{$lime-dark};
+  --bs-btn-active-border-color: #{$lime-dark};
+}
+
+.badge.text-bg-primary {
+  background-color: $lime-dark !important;
+}
+
+// Pagination
+nav.pagination {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: $gap;
+  margin: 2rem 0;
+
+  span.page a,
+  span.prev a,
+  span.next a,
+  span.first a,
+  span.last a {
+    @extend %pill;
+    text-decoration: none;
+
+    &:hover {
+      background: $lime-dark;
+      color: #fff;
+    }
+  }
+
+  span.current {
+    @extend %pill;
+    background: $lime-dark;
+    color: #fff;
+  }
+}
+
+.product-card {
+  transition: box-shadow 0.15s;
+
+  &:hover {
+    box-shadow: 0 0.25rem 0.75rem rgba($lime, 0.45);
+  }
+}

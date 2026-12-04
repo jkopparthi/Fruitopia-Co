@@ -1,0 +1,20 @@
+<% content_for :title, "My orders" %>
+<% set_breadcrumbs([["Home", root_path], ["My orders", nil]]) %>
+
+<h1 class="h3 mb-3">My orders</h1>
+
+<% if @orders.empty? %>
+  <div class="alert alert-info">You have not placed any orders yet. <%= link_to "Start shopping", products_path %>.</div>
+<% else %>
+  <% @orders.each do |order| %>
+    <div class="card mb-3">
+      <div class="card-header d-flex justify-content-between">
+        <span>
+          <%= link_to "Order ##{order.id}", order_path(order) %> &middot; <%= order.created_at.to_fs(:long) %>
+        </span>
+        <span class="badge text-bg-secondary"><%= order.status.capitalize %></span>
+      </div>
+      <div class="card-body"><%= render "orders/invoice", order: order %></div>
+    </div>
+  <% end %>
+<% end %>

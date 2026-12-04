@@ -1,0 +1,42 @@
+<% content_for :title, "Your cart" %>
+<% set_breadcrumbs([["Home", root_path], ["Cart", nil]]) %>
+
+<h1 class="h3 mb-3">Your cart</h1>
+
+<% if @lines.empty? %>
+  <div class="alert alert-info">Your cart is empty. <%= link_to "Browse the shop", products_path %>.</div>
+<% else %>
+  <div class="table-responsive">
+    <table class="table align-middle">
+      <thead>
+        <tr><th>Product</th><th>Price</th><th style="width: 15rem">Quantity</th><th class="text-end">Total</th><th></th></tr>
+      </thead>
+      <tbody>
+        <% @lines.each do |product, quantity| %>
+          <tr>
+            <td><%= link_to product.name, product_path(product) %></td>
+            <td><%= number_to_currency(product.current_price) %></td>
+            <td>
+              <%= form_with url: cart_item_path(product.id), method: :patch, class: "d-flex gap-2" do %>
+                <%= number_field_tag :quantity, quantity, min: 1, max: product.stock_quantity,
+                                     class: "form-control form-control-sm", "aria-label": "Quantity for #{product.name}" %>
+                <%= submit_tag "Update", class: "btn btn-outline-success btn-sm" %>
+              <% end %>
+            </td>
+            <td class="text-end"><%= number_to_currency(product.current_price * quantity) %></td>
+            <td class="text-end">
+              <%# Remove is a separate button, independent of editing the quantity. %>
+              <%= button_to "Remove", cart_item_path(product.id), method: :delete, class: "btn btn-outline-danger btn-sm" %>
+            </td>
+          </tr>
+        <% end %>
+      </tbody>
+      <tfoot>
+        <tr><th colspan="3" class="text-end">Subtotal</th><th class="text-end"><%= number_to_currency(cart_subtotal) %></th><th></th></tr>
+      </tfoot>
+    </table>
+  </div>
+  <p class="text-muted">GST, PST and HST are calculated at checkout based on your province.</p>
+  <%= link_to "Continue shopping", products_path, class: "btn btn-outline-secondary" %>
+  <%= link_to "Proceed to checkout", new_checkout_path, class: "btn btn-success" %>
+<% end %>

@@ -1,0 +1,41 @@
+<% content_for :title, @product.name %>
+<% set_breadcrumbs([["Home", root_path], [@product.category.name, category_path(@product.category)], [@product.name, nil]]) %>
+
+<div class="row g-4">
+  <% if @product.image.attached? %>
+    <div class="col-md-5"><%= product_image(@product, :large, css_class: "img-fluid rounded") %></div>
+  <% end %>
+  <div class="<%= @product.image.attached? ? 'col-md-7' : 'col-12 col-lg-8' %>">
+    <h1 class="h3"><%= @product.name %></h1>
+    <p>
+      <%= link_to @product.category.name, category_path(@product.category), class: "badge text-bg-light text-decoration-none" %>
+      <% @product.tags.each do |tag| %><span class="badge text-bg-primary"><%= tag.name %></span><% end %>
+      <% if @product.on_sale? %><span class="badge text-bg-danger">Sale</span><% end %>
+    </p>
+    <p class="fs-4 fw-semibold">
+      <% if @product.on_sale? && @product.sale_price.present? %>
+        <span class="text-decoration-line-through text-muted fw-normal me-1"><%= number_to_currency(@product.price) %></span>
+      <% end %>
+      <%= number_to_currency(@product.current_price) %> <small class="text-muted fs-6 fw-normal">/ <%= @product.unit %></small>
+    </p>
+    <%= simple_format(@product.description) %>
+
+    <ul class="list-unstyled text-muted">
+      <li><%= @product.stock_quantity.positive? ? "#{@product.stock_quantity} in stock" : "Out of stock" %></li>
+      <% if @product.available_from || @product.available_until %>
+        <li>In season: <%= @product.available_from&.to_fs(:long) || "now" %> to <%= @product.available_until&.to_fs(:long) || "while supplies last" %></li>
+      <% end %>
+    </ul>
+
+    <% if @product.stock_quantity.positive? %>
+      <%= form_with url: cart_items_path, method: :post, class: "d-flex gap-2 align-items-end" do %>
+        <%= hidden_field_tag :product_id, @product.id %>
+        <div>
+          <%= label_tag :quantity, "Quantity", class: "form-label" %>
+          <%= number_field_tag :quantity, 1, min: 1, max: @product.stock_quantity, class: "form-control", style: "width: 6rem" %>
+        </div>
+        <%= submit_tag "Add to cart", class: "btn btn-primary" %>
+      <% end %>
+    <% end %>
+  </div>
+</div>
